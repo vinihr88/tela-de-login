@@ -1,0 +1,368 @@
+/* Reseta padrões e define fonte Apple */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 
+        "SF Pro Display", "SF Pro Text", sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f4f5f7; /* fundo Apple */
+}
+
+/* Card Login */
+.login-container {
+    background: #ffffff;
+    padding: 42px;
+    width: 380px;
+    border-radius: 18px;
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.06),
+        0 4px 8px rgba(0,0,0,0.04);
+    animation: fadeIn .4s ease;
+    transition: .3s;
+}
+
+/* título */
+.login-container h2 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 32px;
+    color: #0b0b0c;
+    letter-spacing: -0.5px;
+}
+
+/* inputs */
+.input-box {
+    position: relative;
+    margin-bottom: 26px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d2d2d7;
+    border-radius: 12px;
+    background: #fafafa;
+    font-size: 15px;
+    transition: .25s;
+    outline: none;
+    color: #1c1c1e;
+}
+
+/* hover input */
+.input-box input:hover {
+    background: #ffffff;
+    border-color: #b9b9be;
+}
+
+/* focus input */
+.input-box input:focus {
+    border-color: #007aff;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0,122,255,0.18);
+}
+
+/* label */
+.input-box label {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    color: #86868b;
+    pointer-events: none;
+    transition: .25s;
+    font-size: 14px;
+}
+
+/* label animation */
+.input-box input:focus + label,
+.input-box input:valid + label {
+    top: 6px;
+    font-size: 11px;
+    background: #fff;
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: #007aff;
+}
+
+/* Botão */
+button {
+    width: 100%;
+    padding: 15px;
+    background: #007aff;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .25s;
+    font-weight: 500;
+}
+
+/* Hover */
+button:hover {
+    background: #006ee6;
+}
+
+/* Click effect */
+button:active {
+    transform: scale(.97);
+    background: #005fcc;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/*
+  Estilo moderno e profissional para páginas simples (ex.: login)
+  - Reset consistente e acessível
+  - Variáveis de tema e tipografia fluida
+  - Layout responsivo centralizado
+  - Controles de formulário com foco, estados e transições
+  - Suporte a dark mode (prefers-color-scheme)
+*/
+
+/* Reset básico e box-sizing */
+*, *::before, *::after { box-sizing: border-box; }
+html:focus-within { scroll-behavior: smooth; }
+html, body { height: 100%; }
+body { margin: 0; }
+img, picture, video, canvas, svg { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; }
+
+/* Tema e tipografia */
+:root {
+  /* Paleta */
+  --brand: #2563eb;        /* azul principal */
+  --brand-strong: #1d4ed8;
+  --text: #0f172a;         /* slate-900 */
+  --text-muted: #475569;    /* slate-600 */
+  --bg: #f8fafc;           /* slate-50 */
+  --card: #ffffff;         /* white */
+  --border: #e2e8f0;       /* slate-200 */
+  --error: #dc2626;        /* red-600 */
+
+  /* Espaçamento e raio */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Sombra e borda */
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+
+  /* Tipografia */
+  --font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-size: clamp(15px, 1.6vw, 16px);
+  --line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e5e7eb;         /* gray-200 */
+    --text-muted: #94a3b8;   /* slate-400 */
+    --bg: #0b1220;           /* azul escuro */
+    --card: #0f172a;         /* slate-900 */
+    --border: #1f2937;       /* gray-800 */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* Corpo e background */
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  color: var(--text);
+  background: radial-gradient(1000px 600px at 10% 10%, #eef2ff 0%, transparent 40%),
+              radial-gradient(800px 480px at 90% 20%, #e0f2fe 0%, transparent 40%),
+              var(--bg);
+}
+
+/* Centralização de conteúdo */
+.page, main, .container, .wrapper {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+}
+
+/* Cartão/contêiner principal */
+.card, form {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: calc(var(--space-6) + 4px) calc(var(--space-6) + 2px);
+  backdrop-filter: saturate(140%) blur(6px);
+}
+
+/* Cabeçalhos e textos */
+h1, .title {
+  margin: 0 0 var(--space-5);
+  font-size: clamp(22px, 3.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+p.description {
+  margin: -10px 0 var(--space-5);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Layout de formulário */
+form .fields, .fields {
+  display: grid;
+  gap: var(--space-4);
+}
+
+label {
+  display: block;
+  font-size: 0.93em;
+  color: var(--text-muted);
+  margin-bottom: var(--space-2);
+}
+
+/* Campos de entrada */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="url"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="url"],
+  select,
+  textarea {
+    background: #0b1220;
+  }
+}
+
+input::placeholder, textarea::placeholder { color: #9aa3af; }
+
+input:focus, select:focus, textarea:focus {
+  border-color: color-mix(in oklab, var(--brand), white 28%);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand), transparent 75%);
+}
+
+input[aria-invalid="true"], .is-error input {
+  border-color: var(--error);
+}
+
+.error, .form-error {
+  margin-top: 6px;
+  color: var(--error);
+  font-size: 0.9em;
+}
+
+/* Ações */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+button, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 120ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+button:hover, .btn:hover { background: var(--brand-strong); box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25); }
+button:active, .btn:active { transform: translateY(1px); }
+button:disabled, .btn:disabled { opacity: 0.65; cursor: not-allowed; box-shadow: none; }
+
+.btn-secondary {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* Links e pequenos textos */
+a {
+  color: var(--brand);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+.footer {
+  margin-top: var(--space-5);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.92em;
+}
+
+/* Utilitários */
+.row { display: flex; gap: var(--space-4); }
+.row > * { flex: 1; }
+.center { text-align: center; }
+
+/* Acessibilidade: foco visível ao navegar por teclado */
+:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--brand), transparent 70%);
+  outline-offset: 2px;
+}
+
+/* Redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* Responsivo fino */
+@media (max-width: 420px) {
+  .card, form { padding: var(--space-5); }
+}
